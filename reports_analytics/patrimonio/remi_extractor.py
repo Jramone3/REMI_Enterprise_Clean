@@ -3,10 +3,10 @@ from web3 import Web3
 import json
 import sys
 
-# Nodo de contingencia (Gateway público alternativo)
+#  Nodo de contingencia (Gateway público alternativo)
 w3 = Web3(Web3.HTTPProvider("https://ethereum-rpc.publicnode.com"))
 ORIGEN = "0xe4EdB277e4122137966EFC68615b3C5890d2979E"
-# Dirección verificada de tu Wallet PC
+# Verified Wallet PC Address
 DESTINO = "0x96De980a766CCb10A19B6962587e2b61B650b372"
 
 try:
@@ -17,7 +17,7 @@ try:
     account = w3.eth.account.from_key(pk)
     balance = w3.eth.get_balance(account.address)
     
-    # Cálculo manual de gas para evitar peticiones extra al nodo
+# Manual Calculation of Gas to Avoid Extra Requests to the Node
     gas_price = w3.eth.gas_price
     gas_limit = 21000
     costo_gas = gas_price * gas_limit
@@ -40,7 +40,7 @@ try:
     tx_hash = w3.eth.send_raw_transaction(signed_tx.rawTransaction)
     print(f"\n✅ MIGRACIÓN EXITOSA A WALLET PC: https://etherscan.io/tx/{tx_hash.hex()}")
     
-    # Registro de éxito en la bitácora de SDA5
+# SDA5 log entry for success
     with open('/home/ramon/REMI_CORE/patrimonio/log_exito.json', 'w') as f:
         json.dump({"hash": tx_hash.hex(), "status": "COMPLETADO"}, f)
 

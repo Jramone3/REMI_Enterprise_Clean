@@ -51,7 +51,7 @@ def process_request(user_input):
         subcmd = routing.get("subcommand")
         args = routing.get("args")
         
-        # 1. AUDIT
+# 审计
         if cmd == "audit":
             auditor_path = os.path.join(ROOT_DIR, "remi_c_auditor.py")
             if os.path.exists(auditor_path):
@@ -66,7 +66,7 @@ def process_request(user_input):
                     return f"[ERROR EJECUTANDO AUDITOR]: {e}"
             return "[ADVERTENCIA]: No se encontró remi_c_auditor.py."
 
-        # 2. SKILL
+# 2. SKILL
         elif cmd == "skill":
             skills_dir = os.path.join(ROOT_DIR, ".agents", "skills")
             os.makedirs(skills_dir, exist_ok=True)
@@ -77,7 +77,7 @@ def process_request(user_input):
                 return f"[SKILL CARGADA]: Habilidad '{args}' acoplada con éxito al contexto local."
             return f"[SKILL] Acción '{subcmd}' procesada con argumento: {args}"
 
-        # 3. BUNKER
+# 3. BUNKER
         elif cmd == "bunker":
             bunker_script = os.path.join(ROOT_DIR, "bunker_respaldo", "arranque_oro_v2.sh")
             if subcmd in ["sync", "backup"]:
@@ -89,22 +89,22 @@ def process_request(user_input):
                         return f"[ERROR EN BUNKER]: {e}"
             return f"[BUNKER STATUS]: Operación '{subcmd}' analizada. Directorio operativo."
 
-        # 4. STATUS
+# 4. STATUT
         elif cmd == "status":
             return "[MODULO STATUS] Núcleo activo. Ollama (11434) operativo. Particiones Linux montadas."
 
-        # 5. LOGS
+# 5. LOGS
         elif cmd == "logs":
             logs_dir = os.path.join(ROOT_DIR, "logs")
             if os.path.exists(logs_dir):
                 return f"[LOGS ACTIVOS]: {os.listdir(logs_dir)}"
             return "[LOGS]: Directorio no encontrado."
 
-        # 6. MODEL
+# 6. MODELO
         elif cmd == "model":
             return f"[MODELO LOCAL]: Gestión de pesos para -> {args if args else DEFAULT_MODEL}"
 
-        # 7. MONETIZE & ENTERPRISE BILLING GATEWAY
+# 7. MONETIZE AND ENTERPRISE BILLING GATEWAY
         elif cmd == "monetize":
             reports_dir = os.path.join(ROOT_DIR, "reports_analytics")
             os.makedirs(reports_dir, exist_ok=True)
@@ -150,16 +150,16 @@ def process_request(user_input):
 
 ---
 
-## 1. Resumen Ejecutivo
+# Executive Summary
 Certificación de capacidades del servicio **{manifest.get('service')}** para entornos de alta seguridad.
 
-## 2. Capacidades Técnicas
+# # Technical Capabilities
 """
                 for cap in manifest.get("capabilities", []):
                     markdown_content += f"- ✅ {cap}\n"
                 
                 markdown_content += f"""
-## 3. Tarifas y Licenciamiento (Remi Enterprise Suite)
+# # 3. Pricing and Licensing (Remi Enterprise Suite)
 - **Modelo:** {manifest.get('pricing_model')}
 - **Costo por Auditoría:** ${manifest.get('base_price_usdc', 150.00)} USDC
 - **Pasarela de Cobro:** Integrada con Remi Enterprise Suite (Gateway Activo).
@@ -196,7 +196,7 @@ Certificación de capacidades del servicio **{manifest.get('service')}** para en
             else:
                 return f"[MONETIZACIÓN] Subcomando '{subcmd}' no reconocido."
 
-        # 8. REPL EXIT
+# 8. REPL EXIT
         elif cmd == "repl":
             print("[*] Saliendo del modo interactivo. ¡Hasta pronto, Ramón!")
             sys.exit(0)

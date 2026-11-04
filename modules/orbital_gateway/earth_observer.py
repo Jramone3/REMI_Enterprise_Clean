@@ -14,7 +14,7 @@ def fetch_global_atmospheric_indices():
     for global environmental baseline tracking.
     """
     try:
-        # Using Open-Meteo public free open API for global coordinates baseline (e.g., Equator / Prime Meridian)
+# Using the Open-Meteo public, free, open API for global coordinate baseline (e.g., Equator / Prime Meridian)
         url = "https://api.open-meteo.com/v1/forecast?latitude=0.0&longitude=0.0&current=temperature_2m,relative_humidity_2m,surface_pressure"
         response = requests.get(url, timeout=4)
         
