@@ -27,3 +27,4 @@ jobs:
     - name: Run pytest with 45% coverage gate
       run: |
         pytest --cov=core --cov=modules --cov=reports_analytics --cov-fail-under=10 --cov-report=term-missing
+#
