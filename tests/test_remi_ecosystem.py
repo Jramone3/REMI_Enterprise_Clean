@@ -9,7 +9,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../modu
 from remi_storage import inicializar_bd, guardar_registro_orbital, obtener_ultimos_registros
 from abae_engine import fetch_abae_telemetry, compile_abae_matrix
 from starlink_engine import fetch_starlink_constellation_telemetry, compile_starlink_matrix
-from remi_unified_llm import RemiUnifiedLLM
+from core.remi_unified_llm import RemiUnifiedLLM
 from orbital_commander import ejecutar_balance_mundial_orbital
 from earth_observer import capturar_estado_tierra
 from telemetry_engine import procesar_telemetria_nodo
@@ -149,7 +149,7 @@ def test_super_orchestrator_full():
 
     res_vacio = orch.procesar_tarea("")
     assert res_vacio["status"] == "ERROR"
-from remi_unified_llm import RemiUnifiedLLM
+from core.remi_unified_llm import RemiUnifiedLLM
 from starlink_engine import compile_starlink_matrix
 from unittest.mock import patch, MagicMock
 
