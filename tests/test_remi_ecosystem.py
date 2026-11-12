@@ -42,7 +42,7 @@ def test_unified_llm_local_mode():
     assert hub.local_model is not None
     assert hub.mode == "local"
 
-@patch("remi_unified_llm.urllib.request.urlopen")
+from core.remi_unified_llm import RemiUnifiedLLM
 def test_unified_llm_ollama_fallback(mock_urlopen):
     mock_response = MagicMock()
     mock_response.read.return_value = b'{"response": "Respuesta simulada local soberana."}'
@@ -153,8 +153,8 @@ from core.remi_unified_llm import RemiUnifiedLLM
 from starlink_engine import compile_starlink_matrix
 from unittest.mock import patch, MagicMock
 
-@patch("remi_unified_llm.OpenAI")
-def test_remi_unified_llm_cerebras_success(mock_openai_cls):
+from core.remi_unified_llm import RemiUnifiedLLM
+from core.remi_unified_llm import RemiUnifiedLLM
     # Simulamos respuesta exitosa de Cerebras Cloud
     mock_client = MagicMock()
     mock_choice = MagicMock()
@@ -184,8 +184,8 @@ def test_starlink_engine_degraded_and_offline(mock_get):
     mock_get.side_effect = Exception("Network timeout")
     matrix_offline = compile_starlink_matrix()
     assert "OFFLINE" in matrix_offline
-@patch("remi_unified_llm.urllib.request.urlopen")
-def test_remi_unified_llm_ollama_real_fallback(mock_urlopen):
+from core.remi_unified_llm import RemiUnifiedLLM
+from core.remi_unified_llm import RemiUnifiedLLM
     # Simulamos respuesta exitosa de Ollama local
     mock_resp = MagicMock()
     mock_resp.read.return_value = b'{"response": "Respuesta soberana desde Ollama local."}'
@@ -197,8 +197,8 @@ def test_remi_unified_llm_ollama_real_fallback(mock_urlopen):
     assert res["source"] == "ollama-local"
     assert "Respuesta soberana" in res["response"]
 
-@patch("remi_unified_llm.OpenAI")
-def test_remi_unified_llm_cloud_error_mode(mock_openai_cls):
+from core.remi_unified_llm import RemiUnifiedLLM
+from core.remi_unified_llm import RemiUnifiedLLM
     # Forzamos error en modo cloud estricto para probar la rama de excepción específica
     mock_client = MagicMock()
     mock_client.chat.completions.create.side_effect = Exception("Cerebras Cloud Down")
