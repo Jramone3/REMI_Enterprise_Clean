@@ -4,7 +4,7 @@ import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../core')))
 sys.path.append(os.path.abspath(os.path.dirname(__file__)))
 
-from remi_unified_llm import RemiUnifiedLLM
+from core.remi_unified_llm import RemiUnifiedLLM
 from abae_engine import fetch_abae_telemetry, compile_abae_matrix
 from starlink_engine import fetch_starlink_constellation_telemetry, compile_starlink_matrix
 from remi_storage import guardar_registro_orbital
