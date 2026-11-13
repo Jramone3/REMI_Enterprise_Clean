@@ -4,18 +4,17 @@ import pytest
 from unittest.mock import patch, MagicMock
 
 # Ajuste de rutas para entorno local y CI
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../core')))
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../modules/orbital_gateway')))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from remi_storage import inicializar_bd, guardar_registro_orbital, obtener_ultimos_registros, contar_registros_orbitales
-from abae_engine import fetch_abae_telemetry, compile_abae_matrix
-from starlink_engine import fetch_starlink_constellation_telemetry, compile_starlink_matrix
+from modules.orbital_gateway.abae_engine import fetch_abae_telemetry, compile_abae_matrix
+from modules.orbital_gateway.starlink_engine import fetch_starlink_constellation_telemetry, compile_starlink_matrix
 from core.remi_unified_llm import RemiUnifiedLLM
-from orbital_commander import ejecutar_balance_mundial_orbital
-from earth_observer import capturar_estado_tierra
-from telemetry_engine import procesar_telemetria_nodo
-from webcam_observer import verificar_estado_webcams
-from verify_orbital import verificar_integridad_orbital
+from modules.orbital_gateway.orbital_commander import ejecutar_balance_mundial_orbital
+from modules.orbital_gateway.earth_observer import capturar_estado_tierra
+from modules.orbital_gateway.telemetry_engine import procesar_telemetria_nodo
+from modules.orbital_gateway.webcam_observer import verificar_estado_webcams
+from modules.orbital_gateway.verify_orbital import verificar_integridad_orbital
 from debug_cerebras import verificar_depuracion_cerebras
 from graph_engine import route_intent
 
@@ -64,8 +63,8 @@ def test_unified_llm_ollama_fallback(mock_urlopen):
     assert res["source"] == "ollama-local"
     assert "Respuesta simulada" in res["response"]
 
-@patch("orbital_commander.RemiUnifiedLLM.generar")
-@patch("orbital_commander.guardar_registro_orbital")
+@patch("modules.orbital_gateway.orbital_commander.RemiUnifiedLLM.generar")
+@patch("modules.orbital_gateway.orbital_commander.guardar_registro_orbital")
 def test_orbital_commander_execution(mock_guardar, mock_generar):
     mock_generar.return_value = {
         "source": "cerebras-cloud",
