@@ -16,7 +16,7 @@ jobs:
     - name: Set up Python 3.10
       uses: actions/setup-python@v4
       with:
-        python-version: \"3.10\"
+        python-version: "3.10"
 
     - name: Install dependencies, test tools, and package in editable mode
       run: |
@@ -25,6 +25,6 @@ jobs:
         pip install pytest pytest-cov pytest-mock
         pip install -e .
 
-    - name: Run pytest with strict coverage (module invocation)
+    - name: Run test suite via python module
       run: |
-        python -m pytest --cov=core --cov=modules --cov=reports_analytics --cov-fail-under=10 --cov-report=term-missing -v
+        python3 -m pytest --cov=core --cov=modules --cov=reports_analytics --cov-fail-under=10 --cov-report=term-missing -v
