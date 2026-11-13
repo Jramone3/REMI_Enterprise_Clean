@@ -5,13 +5,20 @@ def get_db_path():
     default_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../remi_sovereign.db"))
     return os.getenv("REMI_DB_PATH", default_path)
 
-def inicializar_base_datos():
-    db_path = get_db_path()
-    os.makedirs(os.path.dirname(db_path), exist_ok=True)
-    conn = sqlite3.connect(db_path, timeout=30.0)
-    try:
-        conn.execute("PRAGMA journal_mode=WAL;")
-        cursor = conn.cursor()
+
+def aplicar_migraciones_si_necesario(conn):
+    cursor = conn.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS schema_version (
+            version INTEGER PRIMARY KEY
+        )
+    """)
+    cursor.execute("SELECT MAX(version) FROM schema_version")
+    row = cursor.fetchone()
+    current_version = row[0] if row and row[0] is not None else 0
+
+    if current_version < 1:
+        # Migración v1: Esquema inicial de registros orbitales con WAL y columnas completas
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS registros_orbitales (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -22,7 +29,16 @@ def inicializar_base_datos():
                 payload TEXT NOT NULL
             )
         """)
+        cursor.execute("INSERT OR REPLACE INTO schema_version (version) VALUES (1)")
         conn.commit()
+
+def inicializar_base_datos():
+    db_path = get_db_path()
+    os.makedirs(os.path.dirname(db_path), exist_ok=True)
+    conn = sqlite3.connect(db_path, timeout=30.0)
+    try:
+        conn.execute("PRAGMA journal_mode=WAL;")
+        aplicar_migraciones_si_necesario(conn)
     finally:
         conn.close()
 

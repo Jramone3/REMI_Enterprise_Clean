@@ -5,3 +5,5 @@ __pycache__/
 *.db
 
 remi_sovereign.db
+
+*.egg-info/
