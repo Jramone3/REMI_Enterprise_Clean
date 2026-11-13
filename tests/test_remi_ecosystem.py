@@ -4,7 +4,6 @@ import pytest
 from unittest.mock import patch, MagicMock
 
 # Ajuste de rutas para entorno local y CI
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from remi_storage import inicializar_bd, guardar_registro_orbital, obtener_ultimos_registros, contar_registros_orbitales
 from modules.orbital_gateway.abae_engine import fetch_abae_telemetry, compile_abae_matrix

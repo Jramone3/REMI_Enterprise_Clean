@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "remi_enterprise_clean"
+version = "1.0.0"
+description = "REMI Enterprise Clean - Sistema Soberano de Agentes y Telemetría Orbital"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.28.0",
+    "openai>=1.0.0",
+    "pydantic>=2.0.0"
+]
+
+[tool.setuptools.packages.find]
+include = ["core*", "modules*", "reports_analytics*"]
