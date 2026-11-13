@@ -25,6 +25,6 @@ jobs:
         pip install pytest pytest-cov pytest-mock
         pip install -e .
 
-    - name: Run pytest with strict coverage
+    - name: Run pytest with strict coverage (module invocation)
       run: |
         python -m pytest --cov=core --cov=modules --cov=reports_analytics --cov-fail-under=10 --cov-report=term-missing -v
