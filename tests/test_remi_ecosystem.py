@@ -268,9 +268,50 @@ def test_abae_and_starlink_deep_mock_branches(monkeypatch):
 # Trigger CI refresh jue 12 nov 2026 22:22:29 -04
 
 
-def test_schema_migrations_idempotency():
+
+
+def test_schema_migrations_robust_and_backup(tmp_path):
+    import os
+    import sqlite3
+    from core.remi_storage import inicializar_bd, obtener_ultimos_registros, respaldar_base_datos, verificar_integridad_base_datos, get_db_path
+    
+    # Aislamos la base de datos usando un directorio temporal
+    db_file = tmp_path / "test_orbital.db"
+    os.environ["REMI_DB_PATH"] = str(db_file)
+    
+    # 1. Inicialización desde base vacía
     inicializar_bd()
-    # Re-ejecutamos la inicialización para probar idempotencia de las migraciones
+    assert verificar_integridad_base_datos() is True
+    
+    # 2. Verificación de versión de esquema e inserción directa por SQL o función oficial
+    conn = sqlite3.connect(str(db_file))
+    cursor = conn.cursor()
+    cursor.execute("SELECT version FROM schema_version")
+    row = cursor.fetchone()
+    assert row is not None
+    assert row[0] == 1
+    
+    # Insertamos un registro directamente para probar persistencia y migraciones
+    cursor.execute("""
+        INSERT INTO registros_orbitales (timestamp, fuente, modelo, estado, payload)
+        VALUES (?, ?, ?, ?, ?)
+    """, ("2026-03-30T00:00:00", "TEST_SOURCE", "TEST_MODEL", "SUCCESS", "payload de prueba robusta"))
+    conn.commit()
+    conn.close()
+    
+    registros_antes = obtener_ultimos_registros(10)
+    assert len(registros_antes) >= 1
+    
+    # 3. Re-ejecución de migraciones (Prueba de Idempotencia y supervivencia de datos)
     inicializar_bd()
-    registros = obtener_ultimos_registros(10)
-    assert isinstance(registros, list)
+    registros_despues = obtener_ultimos_registros(10)
+    assert len(registros_despues) == len(registros_antes)
+    assert registros_despues[0]["payload"] == "payload de prueba robusta"
+    
+    # 4. Prueba de la API oficial de Respaldo WAL y Restauración
+    backup_file = tmp_path / "backup_orbital.db"
+    assert respaldar_base_datos(str(backup_file)) is True
+    assert os.path.exists(str(backup_file))
+    
+    # Limpiamos la variable de entorno
+    del os.environ["REMI_DB_PATH"]
