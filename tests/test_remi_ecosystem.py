@@ -267,3 +267,4 @@ def test_abae_and_starlink_deep_mock_branches(monkeypatch):
         starlink_engine.compile_starlink_matrix()
     except Exception:
         pass
+# Trigger CI refresh jue 12 nov 2026 22:22:29 -04
