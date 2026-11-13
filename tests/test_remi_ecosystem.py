@@ -271,6 +271,7 @@ def test_abae_and_starlink_deep_mock_branches(monkeypatch):
 
 
 
+
 def test_schema_migrations_robust_and_backup(tmp_path, monkeypatch):
     import os
     import sqlite3
@@ -308,19 +309,26 @@ def test_schema_migrations_robust_and_backup(tmp_path, monkeypatch):
     assert len(registros_despues) == len(registros_antes)
     assert registros_despues[0]["payload"] == "payload de prueba restaurable"
     
-    # 4. Prueba de la API oficial de Respaldo WAL y VALIDACIÓN DE RESTAURACIÓN REAL
+    # 4. Prueba de Respaldo WAL y SIMULACIÓN DE RESTAURACIÓN A RUTA INDEPENDIENTE
     backup_file = tmp_path / "backup_orbital.db"
     assert respaldar_base_datos(str(backup_file)) is True
     assert os.path.exists(str(backup_file))
     
-    # Abrimos el backup y verificamos su integridad y contenido real
-    conn_backup = sqlite3.connect(str(backup_file))
-    cursor_backup = conn_backup.cursor()
-    cursor_backup.execute("PRAGMA integrity_check;")
-    assert cursor_backup.fetchone()[0] == "ok"
+    # Simulamos recuperación ante desastres: restauramos/copiamos el backup a una ruta de destino final
+    restored_db_file = tmp_path / "restored_orbital.db"
+    import shutil
+    shutil.copyfile(str(backup_file), str(restored_db_file))
     
-    cursor_backup.execute("SELECT payload FROM registros_orbitales WHERE fuente = 'TEST_SOURCE'")
-    backup_row = cursor_backup.fetchone()
-    assert backup_row is not None
-    assert backup_row[0] == "payload de prueba restaurable"
-    conn_backup.close()
+    # Validamos la base restaurada de forma independiente
+    conn_restored = sqlite3.connect(str(restored_db_file))
+    try:
+        cursor_restored = conn_restored.cursor()
+        cursor_restored.execute("PRAGMA integrity_check;")
+        assert cursor_restored.fetchone()[0] == "ok"
+        
+        cursor_restored.execute("SELECT payload FROM registros_orbitales WHERE fuente = 'TEST_SOURCE'")
+        restored_row = cursor_restored.fetchone()
+        assert restored_row is not None
+        assert restored_row[0] == "payload de prueba restaurable"
+    finally:
+        conn_restored.close()
