@@ -56,9 +56,9 @@ def obtener_ultimos_registros(limite=10):
         for r in rows:
             resultado.append({
                 "timestamp": r["timestamp"],
-                "source": r["timestamp"],
-                "model": r["fuente"],
-                "status": r["modelo"],
+                "source": r["fuente"],
+                "model": r["modelo"],
+                "status": r["estado"],
                 "payload": r["payload"]
             })
         return resultado

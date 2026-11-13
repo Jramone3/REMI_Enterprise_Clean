@@ -25,6 +25,6 @@ jobs:
         pip install pytest pytest-cov pytest-mock
         pip install -e .
 
-    - name: Run test suite via python module
+    - name: Run pytest with strict enterprise coverage (75%)
       run: |
-        python3 -m pytest --cov=core --cov=modules --cov=reports_analytics --cov-fail-under=10 --cov-report=term-missing -v
+        python3 -m pytest --cov=core --cov=modules --cov=reports_analytics --cov-fail-under=75 --cov-report=term-missing -v

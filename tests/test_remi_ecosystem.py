@@ -25,7 +25,7 @@ except ImportError:
 
 def test_sqlite_persistence():
     inicializar_bd()
-    guardar_registro_orbital("test-source", "test-model", "ONLINE", "DEGRADED", "Prueba de análisis unitario 35%.")
+    guardar_registro_orbital("2026-03-30 00:00:00", "test-source", "test-model", "ONLINE", "Prueba de análisis unitario 35%.")
     registros = obtener_ultimos_registros(1)
     assert len(registros) > 0
     assert registros[0]["source"] == "test-source"
