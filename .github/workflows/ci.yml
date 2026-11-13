@@ -27,5 +27,7 @@ jobs:
         pip install pytest pytest-cov pytest-mock openai requests
 
     - name: Run pytest with strict coverage
+      env:
+        PYTHONPATH: .
       run: |
         pytest --cov=core --cov=modules --cov=reports_analytics --cov-fail-under=10 --cov-report=term-missing
