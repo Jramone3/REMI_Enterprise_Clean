@@ -270,20 +270,21 @@ def test_abae_and_starlink_deep_mock_branches(monkeypatch):
 
 
 
-def test_schema_migrations_robust_and_backup(tmp_path):
+
+def test_schema_migrations_robust_and_backup(tmp_path, monkeypatch):
     import os
     import sqlite3
     from core.remi_storage import inicializar_bd, obtener_ultimos_registros, respaldar_base_datos, verificar_integridad_base_datos, get_db_path
     
-    # Aislamos la base de datos usando un directorio temporal
+    # Aislamos la base de datos de forma segura con monkeypatch
     db_file = tmp_path / "test_orbital.db"
-    os.environ["REMI_DB_PATH"] = str(db_file)
+    monkeypatch.setenv("REMI_DB_PATH", str(db_file))
     
     # 1. Inicialización desde base vacía
     inicializar_bd()
     assert verificar_integridad_base_datos() is True
     
-    # 2. Verificación de versión de esquema e inserción directa por SQL o función oficial
+    # 2. Verificación de versión de esquema e inserción de datos
     conn = sqlite3.connect(str(db_file))
     cursor = conn.cursor()
     cursor.execute("SELECT version FROM schema_version")
@@ -291,27 +292,35 @@ def test_schema_migrations_robust_and_backup(tmp_path):
     assert row is not None
     assert row[0] == 1
     
-    # Insertamos un registro directamente para probar persistencia y migraciones
     cursor.execute("""
         INSERT INTO registros_orbitales (timestamp, fuente, modelo, estado, payload)
         VALUES (?, ?, ?, ?, ?)
-    """, ("2026-03-30T00:00:00", "TEST_SOURCE", "TEST_MODEL", "SUCCESS", "payload de prueba robusta"))
+    """, ("2026-03-30T00:00:00", "TEST_SOURCE", "TEST_MODEL", "SUCCESS", "payload de prueba restaurable"))
     conn.commit()
     conn.close()
     
     registros_antes = obtener_ultimos_registros(10)
     assert len(registros_antes) >= 1
     
-    # 3. Re-ejecución de migraciones (Prueba de Idempotencia y supervivencia de datos)
+    # 3. Re-ejecución de migraciones (Idempotencia)
     inicializar_bd()
     registros_despues = obtener_ultimos_registros(10)
     assert len(registros_despues) == len(registros_antes)
-    assert registros_despues[0]["payload"] == "payload de prueba robusta"
+    assert registros_despues[0]["payload"] == "payload de prueba restaurable"
     
-    # 4. Prueba de la API oficial de Respaldo WAL y Restauración
+    # 4. Prueba de la API oficial de Respaldo WAL y VALIDACIÓN DE RESTAURACIÓN REAL
     backup_file = tmp_path / "backup_orbital.db"
     assert respaldar_base_datos(str(backup_file)) is True
     assert os.path.exists(str(backup_file))
     
-    # Limpiamos la variable de entorno
-    del os.environ["REMI_DB_PATH"]
+    # Abrimos el backup y verificamos su integridad y contenido real
+    conn_backup = sqlite3.connect(str(backup_file))
+    cursor_backup = conn_backup.cursor()
+    cursor_backup.execute("PRAGMA integrity_check;")
+    assert cursor_backup.fetchone()[0] == "ok"
+    
+    cursor_backup.execute("SELECT payload FROM registros_orbitales WHERE fuente = 'TEST_SOURCE'")
+    backup_row = cursor_backup.fetchone()
+    assert backup_row is not None
+    assert backup_row[0] == "payload de prueba restaurable"
+    conn_backup.close()

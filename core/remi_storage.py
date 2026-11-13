@@ -99,15 +99,29 @@ def contar_registros_orbitales():
 
 
 def respaldar_base_datos(ruta_destino):
-    """Realiza una copia de seguridad consistente utilizando la API oficial WAL backup."""
+    """Realiza una copia de seguridad consistente utilizando la API oficial WAL backup con cierre seguro."""
     db_path = get_db_path()
     conn_origen = sqlite3.connect(db_path, timeout=30.0)
     conn_destino = sqlite3.connect(ruta_destino)
-    with conn_destino:
-        conn_origen.backup(conn_destino)
-    conn_origen.close()
-    conn_destino.close()
-    return True
+    try:
+        with conn_destino:
+            conn_origen.backup(conn_destino)
+        return True
+    finally:
+        conn_origen.close()
+        conn_destino.close()
+
+def verificar_integridad_base_datos():
+    """Ejecuta PRAGMA integrity_check asegurando cierre seguro de conexiones."""
+    db_path = get_db_path()
+    conn = sqlite3.connect(db_path)
+    try:
+        cursor = conn.cursor()
+        cursor.execute("PRAGMA integrity_check;")
+        resultado = cursor.fetchone()[0]
+        return resultado == "ok"
+    finally:
+        conn.close()
 
 def verificar_integridad_base_datos():
     """Ejecuta PRAGMA integrity_check para asegurar la salud de la base de datos."""
