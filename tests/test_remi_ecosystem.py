@@ -266,3 +266,11 @@ def test_abae_and_starlink_deep_mock_branches(monkeypatch):
     except Exception:
         pass
 # Trigger CI refresh jue 12 nov 2026 22:22:29 -04
+
+
+def test_schema_migrations_idempotency():
+    inicializar_bd()
+    # Re-ejecutamos la inicialización para probar idempotencia de las migraciones
+    inicializar_bd()
+    registros = obtener_ultimos_registros(10)
+    assert isinstance(registros, list)
