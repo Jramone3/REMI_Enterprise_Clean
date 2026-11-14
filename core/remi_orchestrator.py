@@ -25,7 +25,7 @@ except ImportError:
     BRIDGE_AVAILABLE = False
 
 OLLAMA_ENDPOINT = "http://localhost:11434/api/generate"
-DEFAULT_MODEL = "qwen2.5:3b"
+DEFAULT_MODEL = "remi:3b"
 
 def execute_llm_fallback(prompt: str):
     """Función auxiliar de fallback LLM requerida por test_remi_clean.py"""
