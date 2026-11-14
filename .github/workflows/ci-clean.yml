@@ -1,4 +1,4 @@
-name: CI Suite - Remi Enterprise Clean
+name: CI Suite - Remi Enterprise Clean V2
 
 on:
   push:
