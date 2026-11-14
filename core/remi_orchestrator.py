@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 REMI_CORE - Orquestador Central con Pasarela de Cobros (Remi Enterprise Suite)
-Vincula la generación de reportes y manifiestos con la pasarela de pagos y facturación.
+Vincula la generación de reportes y manifiestos con la pasarela de pagos y facturación,
+integrando de forma nativa el puente hacia el nodo central (REMI_CORE).
 """
 
 import sys
@@ -17,6 +18,12 @@ except ImportError:
     def route_intent(prompt):
         return "default_route"
 
+try:
+    from remi_bridge import enviar_percepcion_a_nucleo, auditar_conexion_central
+    BRIDGE_AVAILABLE = True
+except ImportError:
+    BRIDGE_AVAILABLE = False
+
 OLLAMA_ENDPOINT = "http://localhost:11434/api/generate"
 DEFAULT_MODEL = "qwen2.5:3b"
 
@@ -27,46 +34,28 @@ class RemiOrchestrator:
         self.estado = "ACTIVE"
 
     def procesar_tarea(self, tarea_str):
-        """Procesa una tarea dentro del orquestador soberano."""
+        """Procesa una tarea dentro del orquestador soberano y reporta telemetría al nodo central."""
         if not tarea_str:
             return {"status": "ERROR", "mensaje": "Tarea vacía"}
+        
         intent = route_intent(tarea_str)
-        return {
+        resultado = {
             "status": "SUCCESS",
             "tarea": tarea_str,
             "intencion": intent,
             "timestamp": datetime.utcnow().isoformat()
         }
 
-    def obtener_estado(self):
-        """Retorna el estado operativo actual del orquestador."""
-        return {
-            "estado": self.estado,
-            "modelo": self.model,
-            "endpoint": self.endpoint
-        }
+        # Notificar y sincronizar con el nodo central /perception/ingress
+        if BRIDGE_AVAILABLE:
+            try:
+                enviar_percepcion_a_nucleo(
+                    source="remi_clean_orchestrator",
+                    event_type="tarea_procesada",
+                    payload=resultado,
+                    priority=2
+                )
+            except Exception as e:
+                print(f"[WARN] No se pudo notificar al nodo central: {e}")
 
-def execute_llm_fallback(prompt):
-    print(f"[*] Enrutando a LLM local ({DEFAULT_MODEL})...")
-    payload = {
-        "model": DEFAULT_MODEL,
-        "prompt": prompt,
-        "stream": False
-    }
-    try:
-        data = json.dumps(payload).encode("utf-8")
-        req = urllib.request.Request(
-            OLLAMA_ENDPOINT, 
-            data=data, 
-            headers={"Content-Type": "application/json"}, 
-            method="POST"
-        )
-        with urllib.request.urlopen(req, timeout=120) as response:
-            result = json.loads(response.read().decode("utf-8"))
-            return result.get("response", "")
-    except Exception as e:
-        return f"[ERROR DE CONEXIÓN OLLAMA]: {e}"
-
-if __name__ == "__main__":
-    orch = RemiOrchestrator()
-    print("🚀 RemiOrchestrator inicializado:", orch.obtener_estado())
+        return resultado
