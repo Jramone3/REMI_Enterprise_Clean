@@ -28,6 +28,12 @@ class TestRemiCleanSuite(unittest.TestCase):
 
     @patch('urllib.request.urlopen')
     def test_execute_llm_fallback(self, mock_urlopen):
+        import remi_orchestrator
+        print("\n[DIAGNOSTICO] Módulo remi_orchestrator cargado desde:", getattr(remi_orchestrator, '__file__', 'DESCONOCIDO'))
+        print("[DIAGNOSTICO] Atributos disponibles:", dir(remi_orchestrator))
+        
+        self.assertTrue(hasattr(remi_orchestrator, 'execute_llm_fallback'), "El módulo no contiene execute_llm_fallback")
+        
         from remi_orchestrator import execute_llm_fallback
         mock_response = MagicMock()
         mock_response.read.return_value = b'{"response": "Respuesta simulada OK"}'
