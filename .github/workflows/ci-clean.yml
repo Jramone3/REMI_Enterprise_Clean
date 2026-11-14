@@ -25,11 +25,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install .
+          pip install -e .
 
       - name: Run pytest with strict coverage gate
         run: |
-          python3 -m pytest --cov=core --cov=modules --cov=reports_analytics --cov-fail-under=74 --cov-report=term-missing --cov-report=xml:coverage.xml -v
+          PYTHONPATH=. PYTHONPATH=. python3 -m pytest --cov=core --cov=modules --cov=reports_analytics --cov-fail-under=74 --cov-report=term-missing --cov-report=xml:coverage.xml -v
 
       - name: Upload coverage artifact
         uses: actions/upload-artifact@v4
