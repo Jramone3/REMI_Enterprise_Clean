@@ -59,3 +59,20 @@ class RemiOrchestrator:
                 print(f"[WARN] No se pudo notificar al nodo central: {e}")
 
         return resultado
+
+
+def execute_llm_fallback(prompt: str):
+    """Función auxiliar de fallback LLM requerida por test_remi_clean.py"""
+    try:
+        import urllib.request
+        import json
+        req = urllib.request.Request(
+            "http://localhost:11434/api/generate",
+            data=json.dumps({"model": "qwen2.5:3b", "prompt": prompt, "stream": False}).encode("utf-8"),
+            headers={"Content-Type": "application/json"}
+        )
+        with urllib.request.urlopen(req, timeout=3) as response:
+            data = json.loads(response.read().decode("utf-8"))
+            return data.get("response", "Fallback response")
+    except Exception as e:
+        return f"LLM_FALLBACK_ERROR: {str(e)}"
