@@ -60,7 +60,6 @@ class RemiOrchestrator:
             "timestamp": datetime.utcnow().isoformat()
         }
 
-        # Notificar y sincronizar con el nodo central /perception/ingress
         if BRIDGE_AVAILABLE:
             try:
                 enviar_percepcion_a_nucleo(
