@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  remi-clean-node:
+    build: .
+    container_name: remi_enterprise_clean_prod
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - NODE_ENV=production
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
