@@ -1,37 +1,60 @@
-# 🛡️ REMI Enterprise Clean: Sovereign Multi-Agent Architecture
+# REMI Enterprise Clean: Sovereign Multi-Agent Architecture
 
-**REMI Enterprise Clean** es una versión optimizada, saneada y de arquitectura limpia del núcleo de Inteligencia Artificial Soberano **REMI**. Diseñado específicamente para entornos empresariales seguros, despliegues autónomos locales y orquestación determinista de agentes sin binarios pesados ni archivos residuales.
+*[Read in English](README_EN.md)*
+
+**REMI Enterprise Clean** es la edición optimizada, saneada y modular del núcleo de Inteligencia Artificial Soberano **REMI**. Diseñado para entornos empresariales seguros, despliegues autónomos locales (o mediante contenedores) y orquestación determinista de agentes sin binarios pesados ni artefactos residuales.
+
+Dentro del ecosistema de repositorios, **REMI Enterprise Clean** ofrece una base ligera y auditable, complementando al núcleo modular y de percepción (`Jramone3/REMI_IA_Core`) y a la suite empresarial completa (`Jramone3/REMI_Enterprise_Suite`).
 
 ---
 
-## 🏛️ Estructura del Repositorio
+## Arquitectura del Repositorio
 
 * **`core/`**: Núcleo de inferencia, orquestación de comandos REPL, motores de contexto y componentes lógicos principales.
-* **`modules/`**: Módulos de percepción y pasarelas especializadas (como gateways orbitales y conectores).
-* **`reports_analytics/`**: Motor de monetización B2B, manifiestos comerciales, reportes y herramientas de facturación corporativa.
-* **`arranque_remi_mañana.sh`**: Script automatizado de inicialización rápida del entorno y servicios de la suite.
+* **`modules/`**: Módulos de percepción y pasarelas especializadas.
+* **`reports_analytics/`**: Motor de reportes, manifiestos comerciales y utilidades analíticas.
+* **`tests/`**: Suite de pruebas automatizadas verificada mediante integración continua (`ci-clean.yml`).
+* **`Dockerfile` / `docker-compose.yml`**: Configuración lista para despliegue aislado en contenedores.
 
 ---
 
-## 🚀 Despliegue y Uso Rápido
+## Instalación, Ejecución y Pruebas
 
-### 1. Inicialización del Entorno
-Ejecuta el script de arranque automatizado para configurar dependencias y activar el nodo:
+### 1. Preparar el entorno virtual e instalar dependencias
+
 ```bash
-bash arranque_remi_mañana.sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt -r requirements-dev.txt
 
 ```
+### 2. Iniciar el orquestador y ejecutar las pruebas
 
-2. Ejecución del Núcleo y Consola REPL
-Para iniciar el orquestador interactivo de comandos y habilidades:
-
+# Iniciar el orquestador interactivo REPL
+```bash
 python3 core/remi_orchestrator.py
 
-🔐 Gobernanza y Seguridad
-Arquitectura sin binarios pesados: Control estricto de dependencias y código fuente auditable de bajo nivel.
+```
+# Ejecutar la suite de pruebas unitarias
+```bash
+PYTHONPATH=. pytest -q
 
-Aislamiento: Diseñado para ejecución en nodos soberanos locales bajo strictly estándares de privacidad corporativa.
+```
+### 3. Despliegue con Docker (opcional)
+```bash
+docker compose up -d --build
 
-Arquitecto & Custodio: Jramonrivasg (Jramone3)
+```
+---
 
-Nodo Soberano: Aragua, Venezuela
+## Gobernanza, Seguridad y Licencia
+
+- Huella limpia: Control estricto de dependencias y código fuente auditable sin binarios pesados.
+
+- Soberanía local: Diseñado para ejecución en nodos locales aislados bajo estándares de privacidad corporativa.
+
+- Licencia: Distribuido bajo los términos del archivo LICENSE incluido en la raíz del repositorio.
+
+Arquitecto y mantenedor: Jramonrivasg (Jramone3) · Nodo: ramon-desktop (Aragua, Venezuela)
+
+
