@@ -49,7 +49,7 @@
       "properties": [
         {
           "name": "remi:source-manifest",
-          "value": "pyproject.toml"
+          "value": "requirements.txt"
         },
         {
           "name": "remi:constraint",
@@ -85,7 +85,7 @@
       "properties": [
         {
           "name": "remi:source-manifest",
-          "value": "pyproject.toml"
+          "value": "requirements.txt"
         },
         {
           "name": "remi:constraint",
@@ -229,7 +229,7 @@
       "properties": [
         {
           "name": "remi:source-manifest",
-          "value": "pyproject.toml"
+          "value": "requirements.txt"
         },
         {
           "name": "remi:constraint",

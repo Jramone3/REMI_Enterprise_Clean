@@ -25,15 +25,14 @@ Dentro del ecosistema de repositorios, **REMI Enterprise Clean** ofrece una base
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt -r requirements-dev.txt
+pip install -r requirements.txt
 
 ```
 ### 2. Iniciar el orquestador y ejecutar las pruebas
 
-# Iniciar el orquestador interactivo REPL
+# Iniciar la API HTTP del orquestador en http://127.0.0.1:8000
 ```bash
-python3 core/remi_orchestrator.py
-
+uvicorn core.api_server:app --host 127.0.0.1 --port 8000
 ```
 # Ejecutar la suite de pruebas unitarias
 ```bash
