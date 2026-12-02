@@ -19,4 +19,4 @@ COPY --chown=remi:remi . .
 ENV PATH="/home/remi/.local/bin:$PATH"
 EXPOSE 8000
 
-CMD ["python3", "core/remi_orchestrator.py"]
+CMD ["uvicorn", "core.api_server:app", "--host", "0.0.0.0", "--port", "8000"]

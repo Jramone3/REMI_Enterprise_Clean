@@ -1,20 +1,18 @@
-version: '3.8'
-
 services:
   remi-clean-node:
     build:
       context: .
       dockerfile: Dockerfile
     container_name: remi_enterprise_clean_prod
-    restart: unless-stopped
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
       - NODE_ENV=production
       - PYTHONUNBUFFERED=1
       - PYTHONPATH=/app
+      - REMI_CLEAN_API_KEY=${REMI_CLEAN_API_KEY:-}
     healthcheck:
-      test: ["CMD", "python3", "-c", "import core.graph_engine; print('ok')"]
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
       interval: 30s
       timeout: 10s
       retries: 3
