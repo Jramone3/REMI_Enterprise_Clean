@@ -1,0 +1,241 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:7a477c19-9278-47f9-8a36-1e6e1aca4078",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "remi-enterprise-clean@1.0.0",
+      "name": "remi-enterprise-clean",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:github/Jramone3/REMI_Enterprise_Clean@v1.0.0"
+    },
+    "properties": [
+      {
+        "name": "nlnet:grant-application",
+        "value": "2026-11-0db (CodeSupply_Fund)"
+      },
+      {
+        "name": "security:gpg-key-id",
+        "value": "7A477C199278F7F9"
+      },
+      {
+        "name": "security:gpg-fingerprint",
+        "value": "8A361E6E1ACA4077898B9B5A7A477C199278F7F9"
+      },
+      {
+        "name": "architecture:mode",
+        "value": "sovereign-local-first-airgapped"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "scope": "required",
+      "bom-ref": "pypi:fastapi:0.115.6",
+      "name": "fastapi",
+      "version": "0.115.6",
+      "purl": "pkg:pypi/fastapi@0.115.6",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "pyproject.toml"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=0.115.6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "scope": "required",
+      "bom-ref": "pypi:openai:1.0.0",
+      "name": "openai",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/openai@1.0.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=1.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "scope": "required",
+      "bom-ref": "pypi:pydantic:2.0.0",
+      "name": "pydantic",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/pydantic@2.0.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "pyproject.toml"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=2.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "scope": "optional",
+      "bom-ref": "pypi:pytest-cov:4.0.0",
+      "name": "pytest-cov",
+      "version": "4.0.0",
+      "purl": "pkg:pypi/pytest-cov@4.0.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=4.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "scope": "required",
+      "bom-ref": "pypi:pytest-cov:4.1.0",
+      "name": "pytest-cov",
+      "version": "4.1.0",
+      "purl": "pkg:pypi/pytest-cov@4.1.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=4.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "scope": "optional",
+      "bom-ref": "pypi:pytest-mock:3.10.0",
+      "name": "pytest-mock",
+      "version": "3.10.0",
+      "purl": "pkg:pypi/pytest-mock@3.10.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=3.10.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "scope": "required",
+      "bom-ref": "pypi:pytest-mock:3.11.0",
+      "name": "pytest-mock",
+      "version": "3.11.0",
+      "purl": "pkg:pypi/pytest-mock@3.11.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=3.11.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "scope": "optional",
+      "bom-ref": "pypi:pytest:7.0.0",
+      "name": "pytest",
+      "version": "7.0.0",
+      "purl": "pkg:pypi/pytest@7.0.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=7.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "scope": "required",
+      "bom-ref": "pypi:pytest:7.4.0",
+      "name": "pytest",
+      "version": "7.4.0",
+      "purl": "pkg:pypi/pytest@7.4.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=7.4.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "scope": "required",
+      "bom-ref": "pypi:requests:2.32.3",
+      "name": "requests",
+      "version": "2.32.3",
+      "purl": "pkg:pypi/requests@2.32.3",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=2.32.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "scope": "required",
+      "bom-ref": "pypi:uvicorn:0.22.0",
+      "name": "uvicorn",
+      "version": "0.22.0",
+      "purl": "pkg:pypi/uvicorn@0.22.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "pyproject.toml"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=0.22.0"
+        }
+      ]
+    }
+  ]
+}
