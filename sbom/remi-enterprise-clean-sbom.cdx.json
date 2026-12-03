@@ -401,30 +401,6 @@
       "type": "application",
       "bom-ref": "7-pytest-cov",
       "name": "pytest-cov",
-      "supplier": {
-        "name": "dev",
-        "contact": [
-          {
-            "email": "core@pytest.org"
-          }
-        ]
-      },
-      "description": "Pytest plugin for measuring coverage.",
-      "hashes": [
-        {
-          "alg": "SHA-1",
-          "content": "66c8a526b1246b5eb8fb1bc218878131bc628622"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/license/mit/",
-            "acknowledgement": "concluded"
-          }
-        }
-      ],
       "externalReferences": [
         {
           "url": "https://pypi.org/project/pytest-cov/#files",
@@ -440,7 +416,6 @@
         ]
       },
       "purl": "pkg:pypi/pytest-cov@7.1.0",
-      "cpe": "cpe:2.3:a:dev:pytest-cov::*:*:*:*:*:*:*",
       "properties": [
         {
           "name": "language",
@@ -455,6 +430,25 @@
           "value": ">=4.1.0"
         }
       ],
+      "supplier": {
+        "name": "dev",
+        "contact": [
+          {
+            "email": "core@pytest.org"
+          }
+        ]
+      },
+      "description": "Pytest plugin for measuring coverage.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/license/mit/",
+            "acknowledgement": "concluded"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:dev:pytest-cov::*:*:*:*:*:*:*",
       "version": "7.1.0"
     },
     {
