@@ -1,15 +1,485 @@
 {
-  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
-  "specVersion": "1.5",
-  "serialNumber": "urn:uuid:7a477c19-9278-47f9-8a36-1e6e1aca4078",
-  "version": 1,
+  "components": [
+    {
+      "bom-ref": "4-fastapi",
+      "cpe": "cpe:2.3:a:fastapi:fastapi::*:*:*:*:*:*:*",
+      "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Home page for project",
+          "type": "website",
+          "url": "https://github.com/fastapi/fastapi"
+        },
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/fastapi/#files"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "MIT",
+            "url": "https://opensource.org/license/mit/"
+          }
+        }
+      ],
+      "name": "fastapi",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=0.115.6"
+        }
+      ],
+      "purl": "pkg:pypi/fastapi@0.162.5",
+      "supplier": {
+        "name": "FastAPI"
+      },
+      "type": "application",
+      "version": "0.162.5"
+    },
+    {
+      "bom-ref": "2-openai",
+      "cpe": "cpe:2.3:a:openai:openai::*:*:*:*:*:*:*",
+      "description": "The official Python library for the openai API",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Home page for project",
+          "type": "website",
+          "url": "https://github.com/openai/openai-python"
+        },
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/openai/#files"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        }
+      ],
+      "name": "openai",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=1.0.0"
+        }
+      ],
+      "purl": "pkg:pypi/openai@3.63.0",
+      "supplier": {
+        "name": "OpenAI"
+      },
+      "type": "application",
+      "version": "3.63.0"
+    },
+    {
+      "bom-ref": "3-pydantic",
+      "cpe": "cpe:2.3:a:pydantic:pydantic::*:*:*:*:*:*:*",
+      "description": "Data validation using Python type hints",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Home page for project",
+          "type": "website",
+          "url": "https://github.com/pydantic/pydantic"
+        },
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/pydantic/#files"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "MIT",
+            "url": "https://opensource.org/license/mit/"
+          }
+        }
+      ],
+      "name": "pydantic",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=2.0.0"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "supplier": {
+        "contact": [
+          {
+            "email": "hello@pydantic.dev"
+          }
+        ],
+        "name": "Pydantic"
+      },
+      "type": "application",
+      "version": "2.14.4"
+    },
+    {
+      "bom-ref": "6-pytest",
+      "cpe": "cpe:2.3:a:dev:pytest::*:*:*:*:*:*:*",
+      "description": "pytest: simple powerful testing with Python",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Home page for project",
+          "type": "website",
+          "url": "https://docs.pytest.org/en/latest/"
+        },
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest/#files"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "MIT",
+            "url": "https://opensource.org/license/mit/"
+          }
+        }
+      ],
+      "name": "pytest",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=7.4.0"
+        }
+      ],
+      "purl": "pkg:pypi/pytest@9.2.0",
+      "supplier": {
+        "contact": [
+          {
+            "email": "core@pytest.org"
+          }
+        ],
+        "name": "dev"
+      },
+      "type": "application",
+      "version": "9.2.0"
+    },
+    {
+      "bom-ref": "7-pytest-cov",
+      "cpe": "cpe:2.3:a:dev:pytest-cov::*:*:*:*:*:*:*",
+      "description": "Pytest plugin for measuring coverage.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest-cov/#files"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "66c8a526b1246b5eb8fb1bc218878131bc628622"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "MIT",
+            "url": "https://opensource.org/license/mit/"
+          }
+        }
+      ],
+      "name": "pytest-cov",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=4.1.0"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-cov@7.1.0",
+      "supplier": {
+        "contact": [
+          {
+            "email": "core@pytest.org"
+          }
+        ],
+        "name": "dev"
+      },
+      "type": "application",
+      "version": "7.1.0"
+    },
+    {
+      "bom-ref": "8-pytest-mock",
+      "cpe": "cpe:2.3:a:dev:pytest-mock::*:*:*:*:*:*:*",
+      "description": "Thin-wrapper around the mock package for easier use with pytest",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Home page for project",
+          "type": "website",
+          "url": "https://github.com/pytest-dev/pytest-mock/"
+        },
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest-mock/#files"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "MIT",
+            "url": "https://opensource.org/license/mit/"
+          }
+        }
+      ],
+      "name": "pytest-mock",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=3.11.0"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-mock@3.17.0",
+      "supplier": {
+        "contact": [
+          {
+            "email": "core@pytest.org"
+          }
+        ],
+        "name": "dev"
+      },
+      "type": "application",
+      "version": "3.17.0"
+    },
+    {
+      "bom-ref": "1-requests",
+      "cpe": "cpe:2.3:a:python_software_foundation:requests::*:*:*:*:*:*:*",
+      "description": "Python HTTP for Humans.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/requests/#files"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "6e83187b8feb273ed4c6cdab5efd8d54901dfab3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        }
+      ],
+      "name": "requests",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=2.32.3"
+        }
+      ],
+      "purl": "pkg:pypi/requests@2.34.2",
+      "supplier": {
+        "name": "Python Software Foundation"
+      },
+      "type": "application",
+      "version": "2.34.2"
+    },
+    {
+      "bom-ref": "5-uvicorn",
+      "cpe": "cpe:2.3:a:marcelo_trylesinski:uvicorn::*:*:*:*:*:*:*",
+      "description": "The lightning-fast ASGI server.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Home page for project",
+          "type": "website",
+          "url": "https://uvicorn.dev/"
+        },
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/uvicorn/#files"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "BSD-3-Clause",
+            "url": "https://opensource.org/licenses/BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "uvicorn",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=0.22.0"
+        }
+      ],
+      "purl": "pkg:pypi/uvicorn@0.54.0",
+      "supplier": {
+        "contact": [
+          {
+            "email": "marcelotryle@gmail.com"
+          }
+        ],
+        "name": "Marcelo Trylesinski"
+      },
+      "type": "application",
+      "version": "0.54.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "1-requests",
+        "2-openai",
+        "3-pydantic",
+        "4-fastapi",
+        "5-uvicorn",
+        "6-pytest",
+        "7-pytest-cov",
+        "8-pytest-mock"
+      ],
+      "ref": "CDXRef-DOCUMENT"
+    }
+  ],
   "metadata": {
     "component": {
-      "type": "application",
       "bom-ref": "remi-enterprise-clean@1.0.0",
-      "name": "remi-enterprise-clean",
-      "version": "1.0.0",
       "licenses": [
         {
           "license": {
@@ -17,8 +487,19 @@
           }
         }
       ],
-      "purl": "pkg:github/Jramone3/REMI_Enterprise_Clean@v1.0.0"
+      "name": "remi-enterprise-clean",
+      "purl": "pkg:github/Jramone3/REMI_Enterprise_Clean@v1.0.0",
+      "type": "application",
+      "version": "1.0.0"
     },
+    "distributionConstraints": {
+      "tlp": "CLEAR"
+    },
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "properties": [
       {
         "name": "nlnet:grant-application",
@@ -36,206 +517,19 @@
         "name": "architecture:mode",
         "value": "sovereign-local-first-airgapped"
       }
-    ]
-  },
-  "components": [
-    {
-      "type": "library",
-      "scope": "required",
-      "bom-ref": "pypi:fastapi:0.115.6",
-      "name": "fastapi",
-      "version": "0.115.6",
-      "purl": "pkg:pypi/fastapi@0.115.6",
-      "properties": [
+    ],
+    "timestamp": "2026-12-03T12:49:38Z",
+    "tools": {
+      "components": [
         {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=0.115.6"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "scope": "required",
-      "bom-ref": "pypi:openai:1.0.0",
-      "name": "openai",
-      "version": "1.0.0",
-      "purl": "pkg:pypi/openai@1.0.0",
-      "properties": [
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=1.0.0"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "scope": "required",
-      "bom-ref": "pypi:pydantic:2.0.0",
-      "name": "pydantic",
-      "version": "2.0.0",
-      "purl": "pkg:pypi/pydantic@2.0.0",
-      "properties": [
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=2.0.0"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "scope": "optional",
-      "bom-ref": "pypi:pytest-cov:4.0.0",
-      "name": "pytest-cov",
-      "version": "4.0.0",
-      "purl": "pkg:pypi/pytest-cov@4.0.0",
-      "properties": [
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=4.0.0"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "scope": "required",
-      "bom-ref": "pypi:pytest-cov:4.1.0",
-      "name": "pytest-cov",
-      "version": "4.1.0",
-      "purl": "pkg:pypi/pytest-cov@4.1.0",
-      "properties": [
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=4.1.0"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "scope": "optional",
-      "bom-ref": "pypi:pytest-mock:3.10.0",
-      "name": "pytest-mock",
-      "version": "3.10.0",
-      "purl": "pkg:pypi/pytest-mock@3.10.0",
-      "properties": [
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=3.10.0"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "scope": "required",
-      "bom-ref": "pypi:pytest-mock:3.11.0",
-      "name": "pytest-mock",
-      "version": "3.11.0",
-      "purl": "pkg:pypi/pytest-mock@3.11.0",
-      "properties": [
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=3.11.0"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "scope": "optional",
-      "bom-ref": "pypi:pytest:7.0.0",
-      "name": "pytest",
-      "version": "7.0.0",
-      "purl": "pkg:pypi/pytest@7.0.0",
-      "properties": [
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=7.0.0"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "scope": "required",
-      "bom-ref": "pypi:pytest:7.4.0",
-      "name": "pytest",
-      "version": "7.4.0",
-      "purl": "pkg:pypi/pytest@7.4.0",
-      "properties": [
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=7.4.0"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "scope": "required",
-      "bom-ref": "pypi:requests:2.32.3",
-      "name": "requests",
-      "version": "2.32.3",
-      "purl": "pkg:pypi/requests@2.32.3",
-      "properties": [
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=2.32.3"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "scope": "required",
-      "bom-ref": "pypi:uvicorn:0.22.0",
-      "name": "uvicorn",
-      "version": "0.22.0",
-      "purl": "pkg:pypi/uvicorn@0.22.0",
-      "properties": [
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=0.22.0"
+          "name": "sbom4python",
+          "type": "application",
+          "version": "0.12.6"
         }
       ]
     }
-  ]
+  },
+  "serialNumber": "urn:uuid:17d8aa2a-1e02-46a7-bc93-5a7f6f5b1622",
+  "specVersion": "1.7",
+  "version": 1
 }
