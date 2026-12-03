@@ -217,7 +217,17 @@ def main() -> None:
     pins = pinned_versions(REQ_FILE)
     sbom = run_sbom4python(REQ_FILE)
     sbom = enrich_sbom(sbom, constraints, pins, existing_vers, existing_sbom)
-    payload = json.dumps(sbom, indent=2, ensure_ascii=False) + "\n"
+    if isinstance(sbom.get("components"), list):
+        sbom["components"] = sorted(
+            sbom["components"],
+            key=lambda c: (str(c.get("name", "")).lower(), str(c.get("version", "")).lower(), str(c.get("bom-ref", "")).lower()),
+        )
+    if isinstance(sbom.get("dependencies"), list):
+        sbom["dependencies"] = sorted(
+            sbom["dependencies"],
+            key=lambda d: str(d.get("ref", "")).lower(),
+        )
+    payload = json.dumps(sbom, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
     OUT_SBOM.write_text(payload, encoding="utf-8")
     digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
     print(f"[OK] Generated {OUT_SBOM.relative_to(ROOT)} (specVersion={sbom.get('specVersion')}, components={len(sbom.get('components', []))})")
