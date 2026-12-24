@@ -1,6 +1,6 @@
 """
 REMI Orbital Gateway - ABAE Sovereign Satellite Tracking Engine
-Author: jramonrivasg (Sovereign Node: ramon-desktop)
+Author: jramonrivasg
 Description: Tracks operational Venezuelan remote-sensing satellites (VRSS-1 Miranda, VRSS-2 Sucre)
              via open ephemeris public registries.
 """

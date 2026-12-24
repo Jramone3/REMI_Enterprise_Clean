@@ -81,8 +81,8 @@ def test_earth_observer():
     assert res["status"] == "ACTIVE"
 
 def test_telemetry_engine():
-    res = procesar_telemetria_nodo("ramon-desktop")
-    assert res["nodo"] == "ramon-desktop"
+    res = procesar_telemetria_nodo("test-node")
+    assert res["nodo"] == "test-node"
 
 def test_webcam_observer():
     res = verificar_estado_webcams()

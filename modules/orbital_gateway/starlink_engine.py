@@ -1,6 +1,6 @@
 """
 REMI Orbital Gateway - Starlink LEO Constellation Tracking Engine
-Author: jramonrivasg (Sovereign Node: ramon-desktop)
+Author: jramonrivasg
 Description: Queries open public CelesTrak GP catalogs for live 
              Starlink Low Earth Orbit (LEO) constellation telemetry and node counts.
 """
