@@ -54,6 +54,6 @@ docker compose up -d --build
 
 - Licencia: Distribuido bajo los términos del archivo LICENSE incluido en la raíz del repositorio.
 
-Arquitecto y mantenedor: Jramonrivasg (Jramone3) · Nodo: ramon-desktop (Aragua, Venezuela)
+Arquitecto y mantenedor: Jramonrivasg (Jramone3)
 
 

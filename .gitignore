@@ -8,3 +8,12 @@ __pycache__/
 remi_sovereign.db
 *.egg-info/
 .env
+
+# Internal data & local runtime artifacts
+*.db
+.coverage
+logs/
+*.log
+.env
+.env.local
+reports_analytics/patrimonio/
