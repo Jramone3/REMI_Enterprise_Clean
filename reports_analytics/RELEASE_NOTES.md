@@ -1,7 +1,7 @@
 # v1.0.0 — Hardened Production Release
 
 ## Motivo
-Endurecimiento completo de seguridad, optimización del búnker de datos y preparación de infraestructura para despliegue en producción de REMI Enterprise Suite.
+Endurecimiento completo de seguridad, optimización del búnker de datos y preparación de infraestructura para despliegue en producción de REMI Enterprise Clean.
 
 ## Cambios Principales
 - **Seguridad en Stripe:** Implementada la verificación criptográfica real de firma (`stripe.Webhook.construct_event`) para el webhook de pagos, blindando el endpoint contra payloads falsificados.

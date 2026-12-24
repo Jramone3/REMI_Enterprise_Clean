@@ -1,4 +1,4 @@
-# 🛡️ Certificación de Ingeniería Enterprise - REMI Enterprise Suite
+# 🛡️ Certificación de Ingeniería Enterprise - REMI Enterprise Clean
 
 **Estado del Proyecto:** Producción Ready  
 **Calificación Oficial:** 100/100 🏆  

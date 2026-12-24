@@ -1,7 +1,7 @@
-# 📄 REMI Enterprise Suite — Executive One-Pager
+# 📄 REMI Enterprise Clean — Executive One-Pager
 
 ### Value Proposition
-Enterprise AI adoption is stalled by security risks, lack of portability, and fragmented multi-agent orchestration. **REMI Enterprise Suite** solves this by providing a unified, cryptographically secure framework that deploys anywhere in minutes.
+Enterprise AI adoption is stalled by security risks, lack of portability, and fragmented multi-agent orchestration. **REMI Enterprise Clean** solves this by providing a unified, cryptographically secure framework that deploys anywhere in minutes.
 
 ### Target Markets
 1. **Web3 & Fintech Companies:** Needing rigorous transaction validation and automated smart contract security auditing workflows.
@@ -14,4 +14,4 @@ Enterprise AI adoption is stalled by security risks, lack of portability, and fr
 * **Q1 2027:** Introducing advanced multi-agent swarm telemetry and customized enterprise onboarding modules.
 
 ---
-**Ready to scale your AI infrastructure?** Connect with us on [GitHub](https://github.com/Jramone3/REMI_Enterprise_Suite).
+**Ready to scale your AI infrastructure?** Connect with us on [GitHub](https://github.com/Jramone3/REMI_Enterprise_Clean).

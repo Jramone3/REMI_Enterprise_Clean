@@ -1,4 +1,4 @@
-Checklist de validación final — REMI Enterprise Suite
+Checklist de validación final — REMI Enterprise Clean
 
 1) Entorno y variables
 - [ ] .env o variables de entorno definidas: REMI_PAYMENT_ADDRESS, BASE_RPC_URL, MONGO_URI, REMI_DB_NAME, LLM_HOST
@@ -11,7 +11,6 @@ Checklist de validación final — REMI Enterprise Suite
 3) Construcción y arranque
 - [ ] Dockerfile builda sin errores: docker build -t remi-enterprise .
 - [ ] docker compose up --build termina con todos los contenedores "healthy" o sin errores críticos
-- [ ] Streamlit responde en http://localhost:8501
 
 4) Flujo de licenciamiento
 - [ ] Emitir licencia desde la UI con un TxID de prueba (mock o real) y comprobar retorno exitoso

@@ -1,4 +1,4 @@
-# 🚀 Checklist de Despliegue a Producción - REMI Enterprise Suite
+# 🚀 Checklist de Despliegue a Producción - REMI Enterprise Clean
 
 **Microservicio de Licenciamiento & Automatización (v2.1.0)**  
 **Nivel de Blindaje:** Enterprise (100/100)
@@ -6,12 +6,12 @@
 ---
 
 ## 🔐 1. Variables de Entorno (Secrets Management)
-Asegúrate de configurar las siguientes variables de entorno de manera segura en tu servidor de producción (por ejemplo, mediante Systemd EnvironmentFile, Docker Secrets, Vercel/Streamlit Secrets o un gestor como Vault):
+Asegúrate de configurar las siguientes variables de entorno de manera segura en tu servidor de producción (por ejemplo, mediante Systemd EnvironmentFile, Docker Secrets, Docker Secrets o un gestor como Vault):
 
 - [ ] `MONGO_URI`: URI de conexión a MongoDB con credenciales de usuario robustas (ej. `mongodb://usuario:password@cluster-ip:27017/remi_enterprise?authSource=admin`).
 - [ ] `REMI_API_KEY`: Clave secreta administrativa de alta entropía requerida para la cabecera `X-API-Key`.
 - [ ] `GITHUB_BOT_TOKEN`: Token de acceso personal (PAT con scopes mínimos de `repo`) o GitHub App Token para la automatización de issues.
-- [ ] `GITHUB_REPO`: Repositorio objetivo en formato `owner/repo` (ej. `Jramone3/REMI_Enterprise_Suite`).
+- [ ] `GITHUB_REPO`: Repositorio objetivo en formato `owner/repo` (ej. `Jramone3/REMI_Enterprise_Clean`).
 
 ---
 
@@ -25,7 +25,7 @@ Asegúrate de configurar las siguientes variables de entorno de manera segura en
 ## 🌐 3. Red, Seguridad y Reverse Proxy
 - [ ] **HTTPS/TLS:** Desplegar el microservicio detrás de un proxy inverso (Nginx, Caddy o Traefik) con certificados SSL/TLS válidos (Let's Encrypt).
 - [ ] **Rate Limiting:** Habilitar limitación de tasa (Rate Limiting) en el proxy inverso para mitigar ataques de denegación de servicio (DoS) o fuerza bruta en los endpoints de verificación y emisión.
-- [ ] **CORS:** Asegurar que los headers CORS estén restringidos únicamente a los dominios autorizados de la REMI Enterprise Suite.
+- [ ] **CORS:** Asegurar que los headers CORS estén restringidos únicamente a los dominios autorizados de la REMI Enterprise Clean.
 
 ---
 

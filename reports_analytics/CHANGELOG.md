@@ -1,6 +1,6 @@
 # Changelog
 
-Todos los cambios relevantes de REMI Enterprise Suite se documentan aquí.
+Todos los cambios relevantes de REMI Enterprise Clean se documentan aquí.
 
 ## [v2.1.0] - 2026-10-05
 ### Added
@@ -51,6 +51,6 @@ Todos los cambios relevantes de REMI Enterprise Suite se documentan aquí.
 ---
 
 ## Notas
-- Esta release log refleja el historial oficial publicado en GitHub para el repositorio `Jramone3/REMI_Enterprise_Suite`.
+- Esta release log refleja el historial oficial publicado en GitHub para el repositorio `Jramone3/REMI_Enterprise_Clean`.
 - Los enlaces más importantes de cada versión se mantienen en la sección de Releases del repositorio.
 - Documentos complementarios: `CERTIFICATION.md`, `DEPLOYMENT_CHECKLIST.md`.
