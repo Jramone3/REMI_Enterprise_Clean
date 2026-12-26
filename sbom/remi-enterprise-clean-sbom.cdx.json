@@ -311,6 +311,12 @@
           "url": "https://pypi.org/project/pytest-mock/#files"
         }
       ],
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "5c2f207ca7098dde996f9bedd06e596e39b6246b"
+        }
+      ],
       "licenses": [
         {
           "license": {
